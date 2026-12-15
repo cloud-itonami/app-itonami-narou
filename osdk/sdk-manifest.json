@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-narou-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiNarou",
+  "ontologySha256": "a679882af6c4acf75fa669857feb6e2322e9d08f0de5d399da8617efd2b664e0",
+  "ontologyMetadataSha256": "2ea8e75b566e74274b140912e55e1a017e4eb990cbcddad531a1d6ef7d85d3bf",
+  "sdkTreeSha256": "3dd8a89ed2c20f8129fa653c46e520e49c3b8491a531db3c89804dd751222407",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "78c532513476bd025f8539f84eb8c0264009492f878b14bd1a9db635b7f0c10e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c50d63bdeded2512c2b86afb81779306d6be4ea2f767312233b5c5d9562f6b5b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8d78f5076a2fa3597534dd3148cfadd4f76c088b316e4433cbd2b229cc37b6e0"
+    },
+    {
+      "path": "sdk/ontology/actions/activateAuthorPersona.ts",
+      "sha256": "b257765ec210302722da64bdc999613e8527d0d7eaba97efbcd6479eeeadf10c"
+    },
+    {
+      "path": "sdk/ontology/actions/generateChapter.ts",
+      "sha256": "d695a26324539016d04fee7e28bd35258689a2219fa9a72f88f33f956f8346d3"
+    },
+    {
+      "path": "sdk/ontology/actions/publishChapter.ts",
+      "sha256": "fb216471cf4cf8bc0c228ab3ca556aa443488c53d930b0a4659b95e0bdef97eb"
+    },
+    {
+      "path": "sdk/ontology/actions/runAuditCron.ts",
+      "sha256": "43f9da7d961514e1ff93e0d3c882f0c984d9545ad38fef162e3bccacef4cc868"
+    },
+    {
+      "path": "sdk/ontology/actions/startGenerationWorkflow.ts",
+      "sha256": "e4387202ceef32f903e276037aa1d08d70be0f02e3d16c4611c5c060e640014a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d5effd29f950bf3211ac56aad426e1eb0abf9af71d2543a02e2dca0789d83493"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "168ca69ad6dc70495ffda3f9e833d6f5390331c1782ba4ebee8273978b1df16f"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditRecord.ts",
+      "sha256": "2a2709ac6bff1b93ab0b891f4b9733be44ccda828413ef5df34f18a4ee8c5b29"
+    },
+    {
+      "path": "sdk/ontology/objects/AuthorPersona.ts",
+      "sha256": "ea67b578cd51fda42bf8738dfa388f64d11da077eb5ea08c2c78b412e18b91d0"
+    },
+    {
+      "path": "sdk/ontology/objects/Chapter.ts",
+      "sha256": "4062ba263cdb62eff4ef8c3eeb5df45292af164864cdb046de579451b6ab669c"
+    },
+    {
+      "path": "sdk/ontology/objects/ContentBundle.ts",
+      "sha256": "64678132ce7e229e5d10d0475cdd19c3e8d4e810953e7976698f0e70b9914bb6"
+    },
+    {
+      "path": "sdk/ontology/objects/GenerationWorkflow.ts",
+      "sha256": "3c7d55e0e1c7e099391b2940e94b50e498196d29ed56ff9a8bb22dabb540e3c9"
+    },
+    {
+      "path": "sdk/ontology/objects/Work.ts",
+      "sha256": "d59607294b0ee19853c9cbe34415900ca70875d068be060746be9cf8827da89a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
