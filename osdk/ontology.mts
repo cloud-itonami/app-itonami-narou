@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-narou under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objWork = defineObject({
   apiName: "Work",
   displayName: "Work",
   pluralDisplayName: "Works",
-  description: "A generated web novel or manga title managed on the narou platform, identified by a DID-based author persona.",
+  description: "A published or in-progress literary work (novel or manga) managed on the narou platform, identified by a DID-based work identifier.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,13 +137,16 @@ export const objWork = defineObject({
     workId: str(),
     title: str(),
     genre: str(),
-    isManga: bool(),
+    isicCode: str(),
+    chapterCount: int(),
     wordCount: int(),
-    qualityScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +156,7 @@ export const objChapter = defineObject({
   apiName: "Chapter",
   displayName: "Chapter",
   pluralDisplayName: "Chapters",
-  description: "A single chapter within a work, containing generated prose or manga panels.",
+  description: "An individual chapter of a work, generated through the AI pipeline and subject to audit and publication workflows.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,13 +164,17 @@ export const objChapter = defineObject({
     entityId: str(),
     chapterNumber: int(),
     title: str(),
-    contentBundleRef: str(),
+    wordCount: int(),
+    contentDigest: str(),
+    generationStatus: str(),
     isPublished: bool(),
-    generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +184,25 @@ export const objAuthorPersona = defineObject({
   apiName: "AuthorPersona",
   displayName: "Author Persona",
   pluralDisplayName: "Author Personas",
-  description: "An AI author persona identified by a DID, governing the stylistic and narrative generation of works.",
+  description: "An AI-generated author persona associated with a Work, identified by a DID and governing the stylistic and narrative parameters of chapter generation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    did: str(),
+    personaDid: str(),
     personaName: str(),
     writingStyle: str(),
+    toneProfile: str(),
     isActive: bool(),
     activatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,7 +212,7 @@ export const objGenerationWorkflow = defineObject({
   apiName: "GenerationWorkflow",
   displayName: "Generation Workflow",
   pluralDisplayName: "Generation Workflows",
-  description: "A BPMN2-defined workflow instance that orchestrates the AI generation pipeline for a work.",
+  description: "A BPMN2-driven workflow instance that orchestrates the AI chapter generation pipeline from prompt to publication.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -168,33 +223,13 @@ export const objGenerationWorkflow = defineObject({
     startedAt: ts(),
     completedAt: ts(),
     retryCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAuditRecord = defineObject({
-  apiName: "AuditRecord",
-  displayName: "Audit Record",
-  pluralDisplayName: "Audit Records",
-  description: "An audit log entry produced by the lg_narou/audit.kotoba cron pipeline for quality and compliance tracking.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    auditType: str(),
-    passed: bool(),
-    findings: str(),
-    auditedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,20 +239,53 @@ export const objContentBundle = defineObject({
   apiName: "ContentBundle",
   displayName: "Content Bundle",
   pluralDisplayName: "Content Bundles",
-  description: "A generated JSON-LD content bundle containing chapter text, metadata, and worldbuilding data.",
+  description: "A generated JSON-LD content bundle aggregating chapters and metadata for distribution via the content pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    bundlePath: str(),
-    format: str(),
-    sizeBytes: int(),
+    bundleId: str(),
+    bundleDigest: str(),
+    chapterCount: int(),
+    totalWordCount: int(),
     generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCurrent: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAuditRecord = defineObject({
+  apiName: "AuditRecord",
+  displayName: "Audit Record",
+  pluralDisplayName: "Audit Records",
+  description: "An immutable audit log entry recording governance actions, validation results, and compliance checks within the generation pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    auditDigest: str(),
+    actionType: str(),
+    outcome: str(),
+    complianceScore: dbl(),
+    isCompliant: bool(),
+    recordedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -246,109 +314,174 @@ export const linkWorkContainsChapter = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWorkAuthoredByPersona = defineLink({
-  apiName: "workAuthoredByPersona",
+export const linkWorkHasAuthorPersona = defineLink({
+  apiName: "workHasAuthorPersona",
   one: {
     object: objWork,
     metadata: {
-      apiName: "authoredWorks",
-      displayName: "authoredWorks",
-      pluralDisplayName: "authoredWorks",
+      apiName: "authorPersonas",
+      displayName: "authorPersonas",
+      pluralDisplayName: "authorPersonas",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAuthorPersona,
     metadata: {
-      apiName: "authoredWork",
-      displayName: "authoredWork",
-      pluralDisplayName: "authoredWork",
+      apiName: "parentWork",
+      displayName: "parentWork",
+      pluralDisplayName: "parentWork",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWorkDrivenByWorkflow = defineLink({
-  apiName: "workDrivenByWorkflow",
+export const linkGenerationWorkflowProducesChapter = defineLink({
+  apiName: "generationWorkflowProducesChapter",
   one: {
-    object: objWork,
+    object: objGenerationWorkflow,
     metadata: {
-      apiName: "generationWorkflows",
-      displayName: "generationWorkflows",
-      pluralDisplayName: "generationWorkflows",
+      apiName: "producedChapters",
+      displayName: "producedChapters",
+      pluralDisplayName: "producedChapters",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objChapter,
+    metadata: {
+      apiName: "sourceWorkflow",
+      displayName: "sourceWorkflow",
+      pluralDisplayName: "sourceWorkflow",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkContentBundleAggregatesChapter = defineLink({
+  apiName: "contentBundleAggregatesChapter",
+  one: {
+    object: objContentBundle,
+    metadata: {
+      apiName: "bundledChapters",
+      displayName: "bundledChapters",
+      pluralDisplayName: "bundledChapters",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objChapter,
+    metadata: {
+      apiName: "sourceBundle",
+      displayName: "sourceBundle",
+      pluralDisplayName: "sourceBundle",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAuditRecordCoversWorkflow = defineLink({
+  apiName: "auditRecordCoversWorkflow",
+  one: {
+    object: objAuditRecord,
+    metadata: {
+      apiName: "auditedWorkflows",
+      displayName: "auditedWorkflows",
+      pluralDisplayName: "auditedWorkflows",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGenerationWorkflow,
     metadata: {
-      apiName: "drivenWork",
-      displayName: "drivenWork",
-      pluralDisplayName: "drivenWork",
+      apiName: "sourceAuditRecord",
+      displayName: "sourceAuditRecord",
+      pluralDisplayName: "sourceAuditRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkChapterBundledAsContent = defineLink({
-  apiName: "chapterBundledAsContent",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "narouGenerationPlatformToRepositoryAnchor",
   one: {
-    object: objChapter,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "contentBundles",
-      displayName: "contentBundles",
-      pluralDisplayName: "contentBundles",
+      apiName: "narouGenerationPlatformGovernedRecords",
+      displayName: "narouGenerationPlatformGovernedRecords",
+      pluralDisplayName: "narouGenerationPlatformGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objContentBundle,
-    metadata: {
-      apiName: "bundledChapter",
-      displayName: "bundledChapter",
-      pluralDisplayName: "bundledChapter",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkWorkAuditedByRecord = defineLink({
-  apiName: "workAuditedByRecord",
-  one: {
     object: objWork,
     metadata: {
-      apiName: "auditRecords",
-      displayName: "auditRecords",
-      pluralDisplayName: "auditRecords",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "narouGenerationPlatformToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "narouGenerationPlatformDomainItems",
+      displayName: "narouGenerationPlatformDomainItems",
+      pluralDisplayName: "narouGenerationPlatformDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditRecord,
+    object: objWork,
     metadata: {
-      apiName: "auditedWork",
-      displayName: "auditedWork",
-      pluralDisplayName: "auditedWork",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionActivateAuthorPersona = defineCreateObjectAction({
+  objectType: objAuthorPersona,
+  apiName: "activate-author-persona",
+  displayName: "Activate Author Persona",
+  description: "Activates an AI author persona for a Work, enabling chapter generation under that persona's stylistic parameters.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    personaDid: reqStr(),
+    personaName: reqStr(),
+    writingStyle: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionGenerateChapter = defineCreateObjectAction({
   objectType: objChapter,
   apiName: "generate-chapter",
   displayName: "Generate Chapter",
-  description: "Trigger AI generation of a new chapter for a work using the assigned author persona and BPMN2 workflow.",
+  description: "Triggers AI-driven chapter generation for a Work using the associated AuthorPersona, producing a draft chapter.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     chapterNumber: reqInt(),
     title: reqStr(),
-    contentBundleRef: reqStr(),
+    wordCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,13 +494,13 @@ export const actionPublishChapter = defineCreateObjectAction({
   objectType: objChapter,
   apiName: "publish-chapter",
   displayName: "Publish Chapter",
-  description: "Mark a generated chapter as published and make it available through the xrpc-adapter.",
+  description: "Promotes a generated chapter from draft status to published, making it available in the ContentBundle.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     chapterNumber: reqInt(),
     title: reqStr(),
-    contentBundleRef: reqStr(),
+    wordCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,32 +513,13 @@ export const actionRunAuditCron = defineCreateObjectAction({
   objectType: objAuditRecord,
   apiName: "run-audit-cron",
   displayName: "Run Audit Cron",
-  description: "Execute the lg_narou/audit.kotoba cron pipeline to produce a new audit record for a work.",
+  description: "Executes the scheduled audit cron job to validate compliance and integrity across all active Works and Chapters.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    auditType: reqStr(),
-    passed: reqBool(),
-    findings: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateAuthorPersona = defineCreateObjectAction({
-  objectType: objAuthorPersona,
-  apiName: "activate-author-persona",
-  displayName: "Activate Author Persona",
-  description: "Activate a DID-based author persona so it can be assigned to new work generation workflows.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    did: reqStr(),
-    personaName: reqStr(),
-    writingStyle: reqStr(),
+    auditDigest: reqStr(),
+    actionType: reqStr(),
+    outcome: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,7 +532,7 @@ export const actionStartGenerationWorkflow = defineCreateObjectAction({
   objectType: objGenerationWorkflow,
   apiName: "start-generation-workflow",
   displayName: "Start Generation Workflow",
-  description: "Initiate a BPMN2 workflow instance to orchestrate full work generation via Matrix protocol.",
+  description: "Initiates a new BPMN2-driven generation workflow for a Work, orchestrating the full pipeline from prompt to publication.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),

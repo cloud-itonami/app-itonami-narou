@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Work } from './Work.js';
+import type { GenerationWorkflow } from './GenerationWorkflow.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,52 @@ import type {
 
 export namespace AuditRecord {
   export type PropertyKeys =
-    | 'auditedAt'
-    | 'auditType'
+    | 'actionType'
+    | 'auditDigest'
+    | 'canonicalTargetId'
+    | 'complianceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'findings'
     | 'governanceStatus'
-    | 'passed'
+    | 'isCompliant'
+    | 'ontologyVerificationState'
+    | 'outcome'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditedWork: $SingleLinkAccessor<Work>;
+    readonly auditedWorkflows: GenerationWorkflow.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditedAt'
+     *   display name: 'ActionType'
      */
-    readonly auditedAt: $PropType['timestamp'] | undefined;
+    readonly actionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuditType'
+     *   display name: 'AuditDigest'
      */
-    readonly auditType: $PropType['string'] | undefined;
+    readonly auditDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceScore'
+     */
+    readonly complianceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +90,39 @@ export namespace AuditRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Findings'
-     */
-    readonly findings: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'IsCompliant'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly isCompliant: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Outcome'
+     */
+    readonly outcome: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordedAt'
+     */
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface AuditRecord extends $ObjectTypeDefinition {
     strictProps: AuditRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AuditRecord';
-    description: 'An audit log entry produced by the lg_narou/audit.kotoba cron pipeline for quality and compliance tracking.';
+    description: 'An immutable audit log entry recording governance actions, validation results, and compliance checks within the generation pipeline.';
     displayName: 'Audit Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +174,13 @@ export interface AuditRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedWork: $ObjectMetadata.Link<Work, false>;
+      auditedWorkflows: $ObjectMetadata.Link<GenerationWorkflow, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +189,27 @@ export interface AuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AuditedAt'
+       *   display name: 'ActionType'
        */
-      auditedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      actionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuditType'
+       *   display name: 'AuditDigest'
        */
-      auditType: $PropertyDef<'string', 'nullable', 'single'>;
+      auditDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceScore'
+       */
+      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +237,39 @@ export interface AuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Findings'
-       */
-      findings: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'IsCompliant'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Outcome'
+       */
+      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordedAt'
+       */
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

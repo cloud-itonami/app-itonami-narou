@@ -18,20 +18,24 @@ import type {
 export namespace AuthorPersona {
   export type PropertyKeys =
     | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'did'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'personaDid'
     | 'personaName'
+    | 'repositoryAnchorId'
+    | 'toneProfile'
     | 'updatedAt'
     | 'validationDigest'
     | 'writingStyle';
 
   export interface Links {
-    readonly authoredWork: $SingleLinkAccessor<Work>;
+    readonly parentWork: $SingleLinkAccessor<Work>;
   }
 
   export interface Props {
@@ -44,15 +48,15 @@ export namespace AuthorPersona {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Did'
+     *   display name: 'CreatedAt'
      */
-    readonly did: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +90,33 @@ export namespace AuthorPersona {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PersonaDid'
+     */
+    readonly personaDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PersonaName'
      */
     readonly personaName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToneProfile'
+     */
+    readonly toneProfile: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface AuthorPersona extends $ObjectTypeDefinition {
     strictProps: AuthorPersona.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AuthorPersona';
-    description: 'An AI author persona identified by a DID, governing the stylistic and narrative generation of works.';
+    description: 'An AI-generated author persona associated with a Work, identified by a DID and governing the stylistic and narrative parameters of chapter generation.';
     displayName: 'Author Persona';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface AuthorPersona extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authoredWork: $ObjectMetadata.Link<Work, false>;
+      parentWork: $ObjectMetadata.Link<Work, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +195,15 @@ export interface AuthorPersona extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Did'
+       *   display name: 'CreatedAt'
        */
-      did: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +237,33 @@ export interface AuthorPersona extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PersonaDid'
+       */
+      personaDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PersonaName'
        */
       personaName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToneProfile'
+       */
+      toneProfile: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

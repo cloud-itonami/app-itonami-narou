@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runAuditCron {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    auditedAt: {
-      displayName: 'AuditedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    auditType: {
-      displayName: 'AuditType';
+    actionType: {
+      displayName: 'ActionType';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    auditDigest: {
+      displayName: 'AuditDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complianceScore: {
+      displayName: 'ComplianceScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,23 +59,41 @@ export namespace runAuditCron {
       nullable: false;
       type: 'string';
     };
-    findings: {
-      displayName: 'Findings';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    passed: {
-      displayName: 'Passed';
+    isCompliant: {
+      displayName: 'IsCompliant';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    outcome: {
+      displayName: 'Outcome';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
+    };
+    recordedAt: {
+      displayName: 'RecordedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +110,16 @@ export namespace runAuditCron {
   };
 
   /**
-   * Execute the lg_narou/audit.kotoba cron pipeline to produce a new audit record for a work.
+   * Executes the scheduled audit cron job to validate compliance and integrity across all active Works and Chapters.
    */
   export interface Params {
-    readonly auditedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly actionType: ActionParam.PrimitiveType<'string'>;
 
-    readonly auditType: ActionParam.PrimitiveType<'string'>;
+    readonly auditDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly complianceScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +129,17 @@ export namespace runAuditCron {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findings: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly passed: ActionParam.PrimitiveType<'boolean'>;
+    readonly isCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly outcome: ActionParam.PrimitiveType<'string'>;
+
+    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace runAuditCron {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the lg_narou/audit.kotoba cron pipeline to produce a new audit record for a work.
+     * Executes the scheduled audit cron job to validate compliance and integrity across all active Works and Chapters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runAuditCron.Params,
@@ -124,28 +164,33 @@ export namespace runAuditCron {
 }
 
 /**
- * Execute the lg_narou/audit.kotoba cron pipeline to produce a new audit record for a work.
+ * Executes the scheduled audit cron job to validate compliance and integrity across all active Works and Chapters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [auditedAt]
- * @param {ActionParam.PrimitiveType<"string">} auditType
+ * @param {ActionParam.PrimitiveType<"string">} actionType
+ * @param {ActionParam.PrimitiveType<"string">} auditDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [complianceScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} findings
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} passed
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompliant]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} outcome
+ * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runAuditCron extends ActionDefinition<runAuditCron.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runAuditCron';
-    description: 'Execute the lg_narou/audit.kotoba cron pipeline to produce a new audit record for a work.';
+    description: 'Executes the scheduled audit cron job to validate compliance and integrity across all active Works and Chapters.';
     displayName: 'Run Audit Cron';
     modifiedEntities: {
       AuditRecord: {

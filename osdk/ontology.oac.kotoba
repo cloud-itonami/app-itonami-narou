@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.narounovelmangageneration.ontology
+(ontology cloud.itonami.narougenerationplatform.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-narou")
-  (:iri-base "https://itonami.cloud/ns/narou-novel-manga-generation#")
+  (:iri-base "https://itonami.cloud/ns/narou-generation-platform#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :narou-novel-manga-generation/Work
+  (class :narou-generation-platform/Work
     (:extends [:kotoba/Resource])
-    (:implements [:narou-novel-manga-generation/DomainGovernedArtifact])
-    (:primary-key :narou-novel-manga-generation/entityId)
-    (:required [:narou-novel-manga-generation/entityId :narou-novel-manga-generation/workId :narou-novel-manga-generation/title :narou-novel-manga-generation/genre :narou-novel-manga-generation/isManga :narou-novel-manga-generation/wordCount :narou-novel-manga-generation/qualityScore])
-    (:invariant "A Work must have at least one Chapter before it can transition to published state.")
-    (:meaning "Governs the state transitions of a Work from draft through generation to published."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :narou-generation-platform/entityId)
+    (:required [:narou-generation-platform/entityId :narou-generation-platform/workId :narou-generation-platform/title :narou-generation-platform/genre :narou-generation-platform/isicCode :narou-generation-platform/chapterCount :narou-generation-platform/wordCount])
+    (:invariant "A Work must have at least one active AuthorPersona before any Chapter can be generated.")
+    (:meaning "Governs the lifecycle of a literary Work from creation through chapter generation to publication."))
 
-  (class :narou-novel-manga-generation/Chapter
+  (class :narou-generation-platform/Chapter
     (:extends [:kotoba/Resource])
-    (:implements [:narou-novel-manga-generation/DomainGovernedArtifact])
-    (:primary-key :narou-novel-manga-generation/entityId)
-    (:required [:narou-novel-manga-generation/entityId :narou-novel-manga-generation/chapterNumber :narou-novel-manga-generation/title :narou-novel-manga-generation/contentBundleRef :narou-novel-manga-generation/isPublished :narou-novel-manga-generation/generatedAt])
-    (:invariant "A Work cannot be generated while its bound AuthorPersona is inactive.")
-    (:meaning "Enforces that each Work is bound to exactly one active AuthorPersona at generation time."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :narou-generation-platform/entityId)
+    (:required [:narou-generation-platform/entityId :narou-generation-platform/chapterNumber :narou-generation-platform/title :narou-generation-platform/wordCount :narou-generation-platform/contentDigest :narou-generation-platform/generationStatus :narou-generation-platform/isPublished])
+    (:invariant "A Chapter's contentDigest must match the SHA-256 digest computed at generation time; any mismatch invalidates the chapter.")
+    (:meaning "Ensures each Chapter maintains content integrity through digest verification and audit coverage."))
 
-  (class :narou-novel-manga-generation/AuthorPersona
+  (class :narou-generation-platform/AuthorPersona
     (:extends [:kotoba/Resource])
-    (:implements [:narou-novel-manga-generation/DomainGovernedArtifact])
-    (:primary-key :narou-novel-manga-generation/entityId)
-    (:required [:narou-novel-manga-generation/entityId :narou-novel-manga-generation/did :narou-novel-manga-generation/personaName :narou-novel-manga-generation/writingStyle :narou-novel-manga-generation/isActive :narou-novel-manga-generation/activatedAt])
-    (:invariant "A Chapter cannot be published unless its parent Work has a passing AuditRecord within the last 24 hours.")
-    (:meaning "Ensures content passes audit before publication through the audit.kotoba pipeline."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :narou-generation-platform/entityId)
+    (:required [:narou-generation-platform/entityId :narou-generation-platform/personaDid :narou-generation-platform/personaName :narou-generation-platform/writingStyle :narou-generation-platform/toneProfile :narou-generation-platform/isActive :narou-generation-platform/activatedAt])
+    (:invariant "An AuthorPersona can only be activated when its parent Work is in an active state; deactivated personas cannot produce new chapters.")
+    (:meaning "Controls the activation and deactivation lifecycle of AI author personas."))
 
-  (class :narou-novel-manga-generation/GenerationWorkflow
+  (class :narou-generation-platform/GenerationWorkflow
     (:extends [:kotoba/Resource])
-    (:implements [:narou-novel-manga-generation/DomainGovernedArtifact])
-    (:primary-key :narou-novel-manga-generation/entityId)
-    (:required [:narou-novel-manga-generation/entityId :narou-novel-manga-generation/workflowId :narou-novel-manga-generation/status :narou-novel-manga-generation/startedAt :narou-novel-manga-generation/completedAt :narou-novel-manga-generation/retryCount])
-    (:invariant "A GenerationWorkflow must complete with status 'completed' before its associated Work can be marked fully generated.")
-    (:meaning "Coordinates BPMN2 workflow execution and Matrix protocol messaging for generation pipelines."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :narou-generation-platform/entityId)
+    (:required [:narou-generation-platform/entityId :narou-generation-platform/workflowId :narou-generation-platform/status :narou-generation-platform/startedAt :narou-generation-platform/completedAt :narou-generation-platform/retryCount])
+    (:invariant "A GenerationWorkflow in VALIDATE_ONLY mode must not produce any Chapter; only VALIDATE_AND_EXECUTE mode permits chapter output.")
+    (:meaning "Manages the BPMN2 workflow execution lifecycle with governed execution modes and egress controls."))
 
-  (class :narou-novel-manga-generation/AuditRecord
+  (class :narou-generation-platform/ContentBundle
     (:extends [:kotoba/Resource])
-    (:implements [:narou-novel-manga-generation/DomainGovernedArtifact])
-    (:primary-key :narou-novel-manga-generation/entityId)
-    (:required [:narou-novel-manga-generation/entityId :narou-novel-manga-generation/auditType :narou-novel-manga-generation/passed :narou-novel-manga-generation/findings :narou-novel-manga-generation/auditedAt])
-    (:invariant "A ContentBundle's generatedAt timestamp must not precede its parent Chapter's generatedAt timestamp.")
-    (:meaning "Validates that ContentBundle references are consistent with Chapter metadata and worldbuilding data."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :narou-generation-platform/entityId)
+    (:required [:narou-generation-platform/entityId :narou-generation-platform/bundleId :narou-generation-platform/bundleDigest :narou-generation-platform/chapterCount :narou-generation-platform/totalWordCount :narou-generation-platform/generatedAt :narou-generation-platform/isCurrent])
+    (:invariant "Every GenerationWorkflow must have at least one AuditRecord with isCompliant=true before its produced Chapters can be published.")
+    (:meaning "Enforces Charter Compliance Rider v3.1 and Green-Cross ADR-2608130100 across all governed artifacts."))
 
-  (class :narou-novel-manga-generation/ContentBundle
+  (class :narou-generation-platform/AuditRecord
     (:extends [:kotoba/Resource])
-    (:implements [:narou-novel-manga-generation/DomainGovernedArtifact])
-    (:primary-key :narou-novel-manga-generation/entityId)
-    (:required [:narou-novel-manga-generation/entityId :narou-novel-manga-generation/bundlePath :narou-novel-manga-generation/format :narou-novel-manga-generation/sizeBytes :narou-novel-manga-generation/generatedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A generated JSON-LD content bundle containing chapter text, metadata, and worldbuilding data."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :narou-generation-platform/entityId)
+    (:required [:narou-generation-platform/entityId :narou-generation-platform/auditDigest :narou-generation-platform/actionType :narou-generation-platform/outcome :narou-generation-platform/complianceScore :narou-generation-platform/isCompliant :narou-generation-platform/recordedAt])
+    (:invariant "A ContentBundle's chapterCount must equal the count of Chapters linked via contentBundleAggregatesChapter; stale bundles are flagged for reg")
+    (:meaning "Maintains consistency between ContentBundle contents and the current state of aggregated Chapters."))
 
-  (relation :narou-novel-manga-generation/workContainsChapter
-    (:from :narou-novel-manga-generation/Work)
-    (:to :narou-novel-manga-generation/Chapter)
-    (:foreign-key :narou-novel-manga-generation/entityId))
+  (relation :narou-generation-platform/workContainsChapter
+    (:from :narou-generation-platform/Work)
+    (:to :narou-generation-platform/Chapter)
+    (:foreign-key :narou-generation-platform/entityId))
 
-  (relation :narou-novel-manga-generation/workAuthoredByPersona
-    (:from :narou-novel-manga-generation/Work)
-    (:to :narou-novel-manga-generation/AuthorPersona)
-    (:foreign-key :narou-novel-manga-generation/entityId))
+  (relation :narou-generation-platform/workHasAuthorPersona
+    (:from :narou-generation-platform/Work)
+    (:to :narou-generation-platform/AuthorPersona)
+    (:foreign-key :narou-generation-platform/entityId))
 
-  (relation :narou-novel-manga-generation/workDrivenByWorkflow
-    (:from :narou-novel-manga-generation/Work)
-    (:to :narou-novel-manga-generation/GenerationWorkflow)
-    (:foreign-key :narou-novel-manga-generation/entityId))
+  (relation :narou-generation-platform/generationWorkflowProducesChapter
+    (:from :narou-generation-platform/GenerationWorkflow)
+    (:to :narou-generation-platform/Chapter)
+    (:foreign-key :narou-generation-platform/entityId))
 
-  (relation :narou-novel-manga-generation/chapterBundledAsContent
-    (:from :narou-novel-manga-generation/Chapter)
-    (:to :narou-novel-manga-generation/ContentBundle)
-    (:foreign-key :narou-novel-manga-generation/entityId))
+  (relation :narou-generation-platform/contentBundleAggregatesChapter
+    (:from :narou-generation-platform/ContentBundle)
+    (:to :narou-generation-platform/Chapter)
+    (:foreign-key :narou-generation-platform/entityId))
 
-  (relation :narou-novel-manga-generation/workAuditedByRecord
-    (:from :narou-novel-manga-generation/Work)
-    (:to :narou-novel-manga-generation/AuditRecord)
-    (:foreign-key :narou-novel-manga-generation/entityId))
+  (relation :narou-generation-platform/auditRecordCoversWorkflow
+    (:from :narou-generation-platform/AuditRecord)
+    (:to :narou-generation-platform/GenerationWorkflow)
+    (:foreign-key :narou-generation-platform/entityId))
 
-  (action :narou-novel-manga-generation/generate-chapter
-    (:target :narou-novel-manga-generation/Chapter)
+  (cross-relation :narou-generation-platform/narouGenerationPlatformToRepositoryAnchor
+    (:from :narou-generation-platform/Work)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :narou-generation-platform/repositoryAnchorId))
+
+  (cross-relation :narou-generation-platform/narouGenerationPlatformToCanonicalParent
+    (:from :narou-generation-platform/Work)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :narou-generation-platform/canonicalTargetId))
+
+  (action :narou-generation-platform/activate-author-persona
+    (:target :narou-generation-platform/AuthorPersona)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger AI generation of a new chapter for a work using the assigned author persona and BPMN2 workflow."))
+    (:meaning "Activates an AI author persona for a Work, enabling chapter generation under that persona's stylistic parameters."))
 
-  (action :narou-novel-manga-generation/publish-chapter
-    (:target :narou-novel-manga-generation/Chapter)
+  (action :narou-generation-platform/generate-chapter
+    (:target :narou-generation-platform/Chapter)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a generated chapter as published and make it available through the xrpc-adapter."))
+    (:meaning "Triggers AI-driven chapter generation for a Work using the associated AuthorPersona, producing a draft chapter."))
 
-  (action :narou-novel-manga-generation/run-audit-cron
-    (:target :narou-novel-manga-generation/AuditRecord)
+  (action :narou-generation-platform/publish-chapter
+    (:target :narou-generation-platform/Chapter)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute the lg_narou/audit.kotoba cron pipeline to produce a new audit record for a work."))
+    (:meaning "Promotes a generated chapter from draft status to published, making it available in the ContentBundle."))
 
-  (action :narou-novel-manga-generation/activate-author-persona
-    (:target :narou-novel-manga-generation/AuthorPersona)
+  (action :narou-generation-platform/run-audit-cron
+    (:target :narou-generation-platform/AuditRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activate a DID-based author persona so it can be assigned to new work generation workflows."))
+    (:meaning "Executes the scheduled audit cron job to validate compliance and integrity across all active Works and Chapters."))
 
-  (action :narou-novel-manga-generation/start-generation-workflow
-    (:target :narou-novel-manga-generation/GenerationWorkflow)
+  (action :narou-generation-platform/start-generation-workflow
+    (:target :narou-generation-platform/GenerationWorkflow)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiate a BPMN2 workflow instance to orchestrate full work generation via Matrix protocol."))
+    (:meaning "Initiates a new BPMN2-driven generation workflow for a Work, orchestrating the full pipeline from prompt to publication."))
 
 )

@@ -17,29 +17,52 @@ import type {
 
 export namespace ContentBundle {
   export type PropertyKeys =
-    | 'bundlePath'
+    | 'bundleDigest'
+    | 'bundleId'
+    | 'canonicalTargetId'
+    | 'chapterCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'format'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'sizeBytes'
+    | 'isCurrent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalWordCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bundledChapter: $SingleLinkAccessor<Chapter>;
+    readonly bundledChapters: Chapter.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BundlePath'
+     *   display name: 'BundleDigest'
      */
-    readonly bundlePath: $PropType['string'] | undefined;
+    readonly bundleDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BundleId'
+     */
+    readonly bundleId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChapterCount'
+     */
+    readonly chapterCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +90,6 @@ export namespace ContentBundle {
     /**
      *   property status: active
      *
-     *   display name: 'Format'
-     */
-    readonly format: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GeneratedAt'
      */
     readonly generatedAt: $PropType['timestamp'] | undefined;
@@ -85,9 +102,27 @@ export namespace ContentBundle {
     /**
      *   property status: active
      *
-     *   display name: 'SizeBytes'
+     *   display name: 'IsCurrent'
      */
-    readonly sizeBytes: $PropType['integer'] | undefined;
+    readonly isCurrent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalWordCount'
+     */
+    readonly totalWordCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface ContentBundle extends $ObjectTypeDefinition {
     strictProps: ContentBundle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContentBundle';
-    description: 'A generated JSON-LD content bundle containing chapter text, metadata, and worldbuilding data.';
+    description: 'A generated JSON-LD content bundle aggregating chapters and metadata for distribution via the content pipeline.';
     displayName: 'Content Bundle';
     icon: {
       type: 'blueprint';
@@ -139,13 +174,13 @@ export interface ContentBundle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bundledChapter: $ObjectMetadata.Link<Chapter, false>;
+      bundledChapters: $ObjectMetadata.Link<Chapter, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +189,27 @@ export interface ContentBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BundlePath'
+       *   display name: 'BundleDigest'
        */
-      bundlePath: $PropertyDef<'string', 'nullable', 'single'>;
+      bundleDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BundleId'
+       */
+      bundleId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChapterCount'
+       */
+      chapterCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,12 +237,6 @@ export interface ContentBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Format'
-       */
-      format: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GeneratedAt'
        */
       generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -202,9 +249,27 @@ export interface ContentBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SizeBytes'
+       *   display name: 'IsCurrent'
        */
-      sizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalWordCount'
+       */
+      totalWordCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
