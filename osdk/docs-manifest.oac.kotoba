@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-narou
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.narougenerationplatform.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-narou")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5185)
+    (:md/sha256 "2619b1e3698fdd16cbf39c5c28d9bb25093a8e7f255a2e92ea50fd763986db85"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 993)
+    (:md/sha256 "3217f989eb012a7a7e4352b07300eb668c97ff1a9d39d8189ec6c6d1f4c66443"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4024)
+    (:md/sha256 "9f7cee0e58a333074a4bb04dbd3d995687cc3c1c49bc794f8200f48f0a7fa10f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 1873)
+    (:md/sha256 "f1702b1396ea09cc758c14b24a390be0993257fe37c694179b2e36fade25931a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/260304-webmanga-agent-design.md")
+    (:md/role :doc)
+    (:md/bytes 4954)
+    (:md/sha256 "e35d4f3e7eeaa5a11157579bdd151261df6d0f3a3de831b1b36356a550c06bc6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 3814)
+    (:md/sha256 "53c0eac90c28f02451817edc5f34c1b4a338f7a1119f320e6ccfad3ceeb9f1be"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "kotoba/README.md")
+    (:md/role :readme)
+    (:md/bytes 4400)
+    (:md/sha256 "29a74ecd5d4a3fa4f81d50027e4ce9a181f5d0083bedbff7905ae0f974f09cdf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "lg/clj/README.md")
+    (:md/role :readme)
+    (:md/bytes 3235)
+    (:md/sha256 "dc5c110a6f79ca7c2a5a19a1aceae4f958bf60c001a9daf71c9b52d0b4f9c9f7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "xrpc-adapter/README.md")
+    (:md/role :readme)
+    (:md/bytes 986)
+    (:md/sha256 "4b748ec543819f19d45e7db446a6397faa30901942a8a6cc1b25331f3394237d"))
+
+)

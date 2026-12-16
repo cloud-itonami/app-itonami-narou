@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Work } from './Work.js';
+import type { Chapter } from './Chapter.js';
+import type { AuditRecord } from './AuditRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,12 +18,15 @@ import type {
 
 export namespace GenerationWorkflow {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'retryCount'
     | 'startedAt'
     | 'status'
@@ -31,10 +35,17 @@ export namespace GenerationWorkflow {
     | 'workflowId';
 
   export interface Links {
-    readonly drivenWork: $SingleLinkAccessor<Work>;
+    readonly producedChapters: Chapter.ObjectSet;
+    readonly sourceAuditRecord: $SingleLinkAccessor<AuditRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,6 +82,18 @@ export namespace GenerationWorkflow {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface GenerationWorkflow extends $ObjectTypeDefinition {
     strictProps: GenerationWorkflow.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GenerationWorkflow';
-    description: 'A BPMN2-defined workflow instance that orchestrates the AI generation pipeline for a work.';
+    description: 'A BPMN2-driven workflow instance that orchestrates the AI chapter generation pipeline from prompt to publication.';
     displayName: 'Generation Workflow';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,25 @@ export interface GenerationWorkflow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivenWork: $ObjectMetadata.Link<Work, false>;
+      producedChapters: $ObjectMetadata.Link<Chapter, true>;
+      sourceAuditRecord: $ObjectMetadata.Link<AuditRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +224,18 @@ export interface GenerationWorkflow extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

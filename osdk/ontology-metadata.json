@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-author-persona": {
       "apiName": "activate-author-persona",
-      "description": "Activate a DID-based author persona so it can be assigned to new work generation workflows.",
+      "description": "Activates an AI author persona for a Work, enabling chapter generation under that persona's stylistic parameters.",
       "displayName": "Activate Author Persona",
       "operations": [
         {
@@ -20,21 +20,21 @@
           "required": false,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "did": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Did",
           "required": true,
           "typeClasses": []
         },
@@ -127,6 +127,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "personaDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PersonaDid",
+          "required": true,
+          "typeClasses": []
+        },
         "personaName": {
           "dataType": {
             "type": "string"
@@ -134,6 +152,24 @@
           "description": "",
           "displayName": "PersonaName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "toneProfile": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToneProfile",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +205,7 @@
     },
     "generate-chapter": {
       "apiName": "generate-chapter",
-      "description": "Trigger AI generation of a new chapter for a work using the assigned author persona and BPMN2 workflow.",
+      "description": "Triggers AI-driven chapter generation for a Work using the associated AuthorPersona, producing a draft chapter.",
       "displayName": "Generate Chapter",
       "operations": [
         {
@@ -178,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chapterNumber": {
           "dataType": {
             "type": "integer"
@@ -187,13 +232,13 @@
           "required": true,
           "typeClasses": []
         },
-        "contentBundleRef": {
+        "contentDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentBundleRef",
-          "required": true,
+          "displayName": "ContentDigest",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -250,12 +295,12 @@
             }
           }
         },
-        "generatedAt": {
+        "generationStatus": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GeneratedAt",
+          "displayName": "GenerationStatus",
           "required": false,
           "typeClasses": []
         },
@@ -303,6 +348,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "title": {
           "dataType": {
             "type": "string"
@@ -327,6 +390,15 @@
           },
           "description": "",
           "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "wordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WordCount",
           "required": true,
           "typeClasses": []
         }
@@ -336,7 +408,7 @@
     },
     "publish-chapter": {
       "apiName": "publish-chapter",
-      "description": "Mark a generated chapter as published and make it available through the xrpc-adapter.",
+      "description": "Promotes a generated chapter from draft status to published, making it available in the ContentBundle.",
       "displayName": "Publish Chapter",
       "operations": [
         {
@@ -345,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chapterNumber": {
           "dataType": {
             "type": "integer"
@@ -354,13 +435,13 @@
           "required": true,
           "typeClasses": []
         },
-        "contentBundleRef": {
+        "contentDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentBundleRef",
-          "required": true,
+          "displayName": "ContentDigest",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -417,12 +498,12 @@
             }
           }
         },
-        "generatedAt": {
+        "generationStatus": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GeneratedAt",
+          "displayName": "GenerationStatus",
           "required": false,
           "typeClasses": []
         },
@@ -470,6 +551,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "title": {
           "dataType": {
             "type": "string"
@@ -496,6 +595,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "wordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WordCount",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-chapter",
@@ -503,7 +611,7 @@
     },
     "run-audit-cron": {
       "apiName": "run-audit-cron",
-      "description": "Execute the lg_narou/audit.kotoba cron pipeline to produce a new audit record for a work.",
+      "description": "Executes the scheduled audit cron job to validate compliance and integrity across all active Works and Chapters.",
       "displayName": "Run Audit Cron",
       "operations": [
         {
@@ -512,21 +620,39 @@
         }
       ],
       "parameters": {
-        "auditType": {
+        "actionType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuditType",
+          "displayName": "ActionType",
           "required": true,
           "typeClasses": []
         },
-        "auditedAt": {
+        "auditDigest": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AuditedAt",
+          "displayName": "AuditDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complianceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ComplianceScore",
           "required": false,
           "typeClasses": []
         },
@@ -584,15 +710,6 @@
             }
           }
         },
-        "findings": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Findings",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -628,13 +745,49 @@
             }
           }
         },
-        "passed": {
+        "isCompliant": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Passed",
+          "displayName": "IsCompliant",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outcome": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Outcome",
           "required": true,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +814,7 @@
     },
     "start-generation-workflow": {
       "apiName": "start-generation-workflow",
-      "description": "Initiate a BPMN2 workflow instance to orchestrate full work generation via Matrix protocol.",
+      "description": "Initiates a new BPMN2-driven generation workflow for a Work, orchestrating the full pipeline from prompt to publication.",
       "displayName": "Start Generation Workflow",
       "operations": [
         {
@@ -670,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,6 +930,24 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "retryCount": {
           "dataType": {
             "type": "integer"
@@ -829,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-narou under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AuditRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,12 +1120,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "auditedWork",
-          "cardinality": "ONE",
-          "displayName": "auditedWork",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Work.work-audited-by-record.AuditRecord",
-          "objectTypeApiName": "Work",
+          "apiName": "auditedWorkflows",
+          "cardinality": "MANY",
+          "displayName": "auditedWorkflows",
+          "linkTypeRid": "ri.AuditRecord.audit-record-covers-workflow.GenerationWorkflow",
+          "objectTypeApiName": "GenerationWorkflow",
           "status": "ACTIVE"
         }
       ],
@@ -961,7 +1132,7 @@
         "aliases": [],
         "apiName": "AuditRecord",
         "datasources": [],
-        "description": "An audit log entry produced by the lg_narou/audit.kotoba cron pipeline for quality and compliance tracking.",
+        "description": "An immutable audit log entry recording governance actions, validation results, and compliance checks within the generation pipeline.",
         "displayName": "Audit Record",
         "icon": {
           "color": "#2D72D2",
@@ -971,24 +1142,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "auditType": {
+          "actionType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuditType",
-            "rid": "ri.AuditRecord.auditType",
+            "displayName": "ActionType",
+            "rid": "ri.AuditRecord.actionType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditedAt": {
+          "auditDigest": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AuditedAt",
-            "rid": "ri.AuditRecord.auditedAt",
+            "displayName": "AuditDigest",
+            "rid": "ri.AuditRecord.auditDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuditRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ComplianceScore",
+            "rid": "ri.AuditRecord.complianceScore",
             "status": {
               "type": "active"
             },
@@ -1043,18 +1238,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findings": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Findings",
-            "rid": "ri.AuditRecord.findings",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1067,12 +1250,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passed": {
+          "isCompliant": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Passed",
-            "rid": "ri.AuditRecord.passed",
+            "displayName": "IsCompliant",
+            "rid": "ri.AuditRecord.isCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuditRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outcome": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Outcome",
+            "rid": "ri.AuditRecord.outcome",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.AuditRecord.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuditRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1113,7 +1344,7 @@
     "AuthorPersona": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1122,11 +1353,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "authoredWork",
+          "apiName": "parentWork",
           "cardinality": "ONE",
-          "displayName": "authoredWork",
+          "displayName": "parentWork",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Work.work-authored-by-persona.AuthorPersona",
+          "linkTypeRid": "ri.Work.work-has-author-persona.AuthorPersona",
           "objectTypeApiName": "Work",
           "status": "ACTIVE"
         }
@@ -1135,7 +1366,7 @@
         "aliases": [],
         "apiName": "AuthorPersona",
         "datasources": [],
-        "description": "An AI author persona identified by a DID, governing the stylistic and narrative generation of works.",
+        "description": "An AI-generated author persona associated with a Work, identified by a DID and governing the stylistic and narrative parameters of chapter generation.",
         "displayName": "Author Persona",
         "icon": {
           "color": "#2D72D2",
@@ -1157,24 +1388,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.AuthorPersona.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuthorPersona.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "did": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Did",
-            "rid": "ri.AuthorPersona.did",
+            "displayName": "CreatedAt",
+            "rid": "ri.AuthorPersona.createdAt",
             "status": {
               "type": "active"
             },
@@ -1241,12 +1472,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuthorPersona.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personaDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonaDid",
+            "rid": "ri.AuthorPersona.personaDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "personaName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "PersonaName",
             "rid": "ri.AuthorPersona.personaName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuthorPersona.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toneProfile": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ToneProfile",
+            "rid": "ri.AuthorPersona.toneProfile",
             "status": {
               "type": "active"
             },
@@ -1299,7 +1578,7 @@
     "Chapter": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1317,10 +1596,20 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "contentBundles",
-          "cardinality": "MANY",
-          "displayName": "contentBundles",
-          "linkTypeRid": "ri.Chapter.chapter-bundled-as-content.ContentBundle",
+          "apiName": "sourceWorkflow",
+          "cardinality": "ONE",
+          "displayName": "sourceWorkflow",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GenerationWorkflow.generation-workflow-produces-chapter.Chapter",
+          "objectTypeApiName": "GenerationWorkflow",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceBundle",
+          "cardinality": "ONE",
+          "displayName": "sourceBundle",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ContentBundle.content-bundle-aggregates-chapter.Chapter",
           "objectTypeApiName": "ContentBundle",
           "status": "ACTIVE"
         }
@@ -1329,7 +1618,7 @@
         "aliases": [],
         "apiName": "Chapter",
         "datasources": [],
-        "description": "A single chapter within a work, containing generated prose or manga panels.",
+        "description": "An individual chapter of a work, generated through the AI pipeline and subject to audit and publication workflows.",
         "displayName": "Chapter",
         "icon": {
           "color": "#2D72D2",
@@ -1339,6 +1628,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Chapter.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chapterNumber": {
             "dataType": {
               "type": "integer"
@@ -1351,12 +1652,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contentBundleRef": {
+          "contentDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentBundleRef",
-            "rid": "ri.Chapter.contentBundleRef",
+            "displayName": "ContentDigest",
+            "rid": "ri.Chapter.contentDigest",
             "status": {
               "type": "active"
             },
@@ -1411,12 +1712,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
+          "generationStatus": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "GeneratedAt",
-            "rid": "ri.Chapter.generatedAt",
+            "displayName": "GenerationStatus",
+            "rid": "ri.Chapter.generationStatus",
             "status": {
               "type": "active"
             },
@@ -1441,6 +1742,30 @@
             },
             "displayName": "IsPublished",
             "rid": "ri.Chapter.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Chapter.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Chapter.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1482,6 +1807,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wordCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WordCount",
+            "rid": "ri.Chapter.wordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Chapter",
@@ -1493,7 +1830,7 @@
     "ContentBundle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1502,11 +1839,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "bundledChapter",
-          "cardinality": "ONE",
-          "displayName": "bundledChapter",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Chapter.chapter-bundled-as-content.ContentBundle",
+          "apiName": "bundledChapters",
+          "cardinality": "MANY",
+          "displayName": "bundledChapters",
+          "linkTypeRid": "ri.ContentBundle.content-bundle-aggregates-chapter.Chapter",
           "objectTypeApiName": "Chapter",
           "status": "ACTIVE"
         }
@@ -1515,7 +1851,7 @@
         "aliases": [],
         "apiName": "ContentBundle",
         "datasources": [],
-        "description": "A generated JSON-LD content bundle containing chapter text, metadata, and worldbuilding data.",
+        "description": "A generated JSON-LD content bundle aggregating chapters and metadata for distribution via the content pipeline.",
         "displayName": "Content Bundle",
         "icon": {
           "color": "#2D72D2",
@@ -1525,12 +1861,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bundlePath": {
+          "bundleDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BundlePath",
-            "rid": "ri.ContentBundle.bundlePath",
+            "displayName": "BundleDigest",
+            "rid": "ri.ContentBundle.bundleDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bundleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BundleId",
+            "rid": "ri.ContentBundle.bundleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContentBundle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chapterCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ChapterCount",
+            "rid": "ri.ContentBundle.chapterCount",
             "status": {
               "type": "active"
             },
@@ -1585,18 +1957,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "format": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Format",
-            "rid": "ri.ContentBundle.format",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "generatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1621,12 +1981,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sizeBytes": {
+          "isCurrent": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCurrent",
+            "rid": "ri.ContentBundle.isCurrent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContentBundle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContentBundle.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalWordCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SizeBytes",
-            "rid": "ri.ContentBundle.sizeBytes",
+            "displayName": "TotalWordCount",
+            "rid": "ri.ContentBundle.totalWordCount",
             "status": {
               "type": "active"
             },
@@ -1667,7 +2063,7 @@
     "GenerationWorkflow": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1676,12 +2072,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "drivenWork",
+          "apiName": "producedChapters",
+          "cardinality": "MANY",
+          "displayName": "producedChapters",
+          "linkTypeRid": "ri.GenerationWorkflow.generation-workflow-produces-chapter.Chapter",
+          "objectTypeApiName": "Chapter",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceAuditRecord",
           "cardinality": "ONE",
-          "displayName": "drivenWork",
+          "displayName": "sourceAuditRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Work.work-driven-by-workflow.GenerationWorkflow",
-          "objectTypeApiName": "Work",
+          "linkTypeRid": "ri.AuditRecord.audit-record-covers-workflow.GenerationWorkflow",
+          "objectTypeApiName": "AuditRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1689,7 +2093,7 @@
         "aliases": [],
         "apiName": "GenerationWorkflow",
         "datasources": [],
-        "description": "A BPMN2-defined workflow instance that orchestrates the AI generation pipeline for a work.",
+        "description": "A BPMN2-driven workflow instance that orchestrates the AI chapter generation pipeline from prompt to publication.",
         "displayName": "Generation Workflow",
         "icon": {
           "color": "#2D72D2",
@@ -1699,6 +2103,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenerationWorkflow.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1765,6 +2181,30 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.GenerationWorkflow.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenerationWorkflow.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenerationWorkflow.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1853,7 +2293,7 @@
     "Work": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1870,27 +2310,29 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "authoredWorks",
+          "apiName": "authorPersonas",
           "cardinality": "MANY",
-          "displayName": "authoredWorks",
-          "linkTypeRid": "ri.Work.work-authored-by-persona.AuthorPersona",
+          "displayName": "authorPersonas",
+          "linkTypeRid": "ri.Work.work-has-author-persona.AuthorPersona",
           "objectTypeApiName": "AuthorPersona",
           "status": "ACTIVE"
         },
         {
-          "apiName": "generationWorkflows",
-          "cardinality": "MANY",
-          "displayName": "generationWorkflows",
-          "linkTypeRid": "ri.Work.work-driven-by-workflow.GenerationWorkflow",
-          "objectTypeApiName": "GenerationWorkflow",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.narou-generation-platform-to-repository-anchor.Work",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "auditRecords",
-          "cardinality": "MANY",
-          "displayName": "auditRecords",
-          "linkTypeRid": "ri.Work.work-audited-by-record.AuditRecord",
-          "objectTypeApiName": "AuditRecord",
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.narou-generation-platform-to-canonical-parent.Work",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1898,7 +2340,7 @@
         "aliases": [],
         "apiName": "Work",
         "datasources": [],
-        "description": "A generated web novel or manga title managed on the narou platform, identified by a DID-based author persona.",
+        "description": "A published or in-progress literary work (novel or manga) managed on the narou platform, identified by a DID-based work identifier.",
         "displayName": "Work",
         "icon": {
           "color": "#2D72D2",
@@ -1908,6 +2350,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Work.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chapterCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ChapterCount",
+            "rid": "ri.Work.chapterCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1980,24 +2446,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isManga": {
+          "isicCode": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsManga",
-            "rid": "ri.Work.isManga",
+            "displayName": "IsicCode",
+            "rid": "ri.Work.isicCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "qualityScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "QualityScore",
-            "rid": "ri.Work.qualityScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Work.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Work.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2548,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "narouGenerationPlatformGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "narouGenerationPlatformGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.narou-generation-platform-to-repository-anchor.Work",
+          "objectTypeApiName": "Work",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "narouGenerationPlatformDomainItems",
+          "cardinality": "MANY",
+          "displayName": "narouGenerationPlatformDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.narou-generation-platform-to-canonical-parent.Work",
+          "objectTypeApiName": "Work",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiNarou",
-    "description": "Ontology for the narou platform that orchestrates AI-driven web novel and manga generation workflows using Matrix protocol, BPMN2, and DID-based author personas.",
-    "displayName": "Narou Web Fiction Generation Platform",
+    "description": "Ontology for the narou web novel and manga auto-generation platform, governing works, chapters, author personas, generation workflows, content bundles, and audit records through a BPMN-driven AI pipel",
+    "displayName": "Narou Web Fiction Generation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-narou-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -3,8 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Chapter } from './Chapter.js';
 import type { AuthorPersona } from './AuthorPersona.js';
-import type { GenerationWorkflow } from './GenerationWorkflow.js';
-import type { AuditRecord } from './AuditRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,14 +20,17 @@ import type {
 
 export namespace Work {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'chapterCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'genre'
     | 'governanceStatus'
-    | 'isManga'
-    | 'qualityScore'
+    | 'isicCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
     | 'validationDigest'
@@ -35,13 +38,25 @@ export namespace Work {
     | 'workId';
 
   export interface Links {
-    readonly auditRecords: AuditRecord.ObjectSet;
-    readonly authoredWorks: AuthorPersona.ObjectSet;
+    readonly authorPersonas: AuthorPersona.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly chapters: Chapter.ObjectSet;
-    readonly generationWorkflows: GenerationWorkflow.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChapterCount'
+     */
+    readonly chapterCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +96,21 @@ export namespace Work {
     /**
      *   property status: active
      *
-     *   display name: 'IsManga'
+     *   display name: 'IsicCode'
      */
-    readonly isManga: $PropType['boolean'] | undefined;
+    readonly isicCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly qualityScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +171,7 @@ export interface Work extends $ObjectTypeDefinition {
     strictProps: Work.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Work';
-    description: 'A generated web novel or manga title managed on the narou platform, identified by a DID-based author persona.';
+    description: 'A published or in-progress literary work (novel or manga) managed on the narou platform, identified by a DID-based work identifier.';
     displayName: 'Work';
     icon: {
       type: 'blueprint';
@@ -159,21 +180,33 @@ export interface Work extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditRecords: $ObjectMetadata.Link<AuditRecord, true>;
-      authoredWorks: $ObjectMetadata.Link<AuthorPersona, true>;
+      authorPersonas: $ObjectMetadata.Link<AuthorPersona, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       chapters: $ObjectMetadata.Link<Chapter, true>;
-      generationWorkflows: $ObjectMetadata.Link<GenerationWorkflow, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChapterCount'
+       */
+      chapterCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +246,21 @@ export interface Work extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsManga'
+       *   display name: 'IsicCode'
        */
-      isManga: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityScore'
+       *   display name: 'OntologyVerificationState'
        */
-      qualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

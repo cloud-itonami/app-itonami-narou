@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Work } from './Work.js';
+import type { GenerationWorkflow } from './GenerationWorkflow.js';
 import type { ContentBundle } from './ContentBundle.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +19,36 @@ import type {
 
 export namespace Chapter {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chapterNumber'
-    | 'contentBundleRef'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
+    | 'generationStatus'
     | 'governanceStatus'
     | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wordCount';
 
   export interface Links {
-    readonly contentBundles: ContentBundle.ObjectSet;
     readonly parentWork: $SingleLinkAccessor<Work>;
+    readonly sourceBundle: $SingleLinkAccessor<ContentBundle>;
+    readonly sourceWorkflow: $SingleLinkAccessor<GenerationWorkflow>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +58,9 @@ export namespace Chapter {
     /**
      *   property status: active
      *
-     *   display name: 'ContentBundleRef'
+     *   display name: 'ContentDigest'
      */
-    readonly contentBundleRef: $PropType['string'] | undefined;
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +88,9 @@ export namespace Chapter {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
+     *   display name: 'GenerationStatus'
      */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
+    readonly generationStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,6 +103,18 @@ export namespace Chapter {
      *   display name: 'IsPublished'
      */
     readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +133,12 @@ export namespace Chapter {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WordCount'
+     */
+    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +169,7 @@ export interface Chapter extends $ObjectTypeDefinition {
     strictProps: Chapter.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Chapter';
-    description: 'A single chapter within a work, containing generated prose or manga panels.';
+    description: 'An individual chapter of a work, generated through the AI pipeline and subject to audit and publication workflows.';
     displayName: 'Chapter';
     icon: {
       type: 'blueprint';
@@ -148,19 +178,26 @@ export interface Chapter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contentBundles: $ObjectMetadata.Link<ContentBundle, true>;
       parentWork: $ObjectMetadata.Link<Work, false>;
+      sourceBundle: $ObjectMetadata.Link<ContentBundle, false>;
+      sourceWorkflow: $ObjectMetadata.Link<GenerationWorkflow, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +207,9 @@ export interface Chapter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentBundleRef'
+       *   display name: 'ContentDigest'
        */
-      contentBundleRef: $PropertyDef<'string', 'nullable', 'single'>;
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +237,9 @@ export interface Chapter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
+       *   display name: 'GenerationStatus'
        */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      generationStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +252,18 @@ export interface Chapter extends $ObjectTypeDefinition {
        *   display name: 'IsPublished'
        */
       isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +282,12 @@ export interface Chapter extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WordCount'
+       */
+      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.Chapter';
     status: 'ACTIVE';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace startGenerationWorkflow {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -45,6 +51,18 @@ export namespace startGenerationWorkflow {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     retryCount: {
@@ -86,9 +104,11 @@ export namespace startGenerationWorkflow {
   };
 
   /**
-   * Initiate a BPMN2 workflow instance to orchestrate full work generation via Matrix protocol.
+   * Initiates a new BPMN2-driven generation workflow for a Work, orchestrating the full pipeline from prompt to publication.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -100,6 +120,10 @@ export namespace startGenerationWorkflow {
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
 
@@ -117,7 +141,7 @@ export namespace startGenerationWorkflow {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a BPMN2 workflow instance to orchestrate full work generation via Matrix protocol.
+     * Initiates a new BPMN2-driven generation workflow for a Work, orchestrating the full pipeline from prompt to publication.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: startGenerationWorkflow.Params,
@@ -132,18 +156,21 @@ export namespace startGenerationWorkflow {
 }
 
 /**
- * Initiate a BPMN2 workflow instance to orchestrate full work generation via Matrix protocol.
+ * Initiates a new BPMN2-driven generation workflow for a Work, orchestrating the full pipeline from prompt to publication.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"string">} status
@@ -154,7 +181,7 @@ export namespace startGenerationWorkflow {
 export interface startGenerationWorkflow extends ActionDefinition<startGenerationWorkflow.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startGenerationWorkflow';
-    description: 'Initiate a BPMN2 workflow instance to orchestrate full work generation via Matrix protocol.';
+    description: 'Initiates a new BPMN2-driven generation workflow for a Work, orchestrating the full pipeline from prompt to publication.';
     displayName: 'Start Generation Workflow';
     modifiedEntities: {
       GenerationWorkflow: {

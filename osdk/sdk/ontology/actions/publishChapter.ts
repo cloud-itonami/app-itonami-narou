@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishChapter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chapterNumber: {
       displayName: 'ChapterNumber';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    contentBundleRef: {
-      displayName: 'ContentBundleRef';
+    contentDigest: {
+      displayName: 'ContentDigest';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,11 +53,11 @@ export namespace publishChapter {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
+    generationStatus: {
+      displayName: 'GenerationStatus';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -64,6 +70,18 @@ export namespace publishChapter {
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     title: {
       displayName: 'Title';
@@ -83,15 +101,23 @@ export namespace publishChapter {
       nullable: false;
       type: 'string';
     };
+    wordCount: {
+      displayName: 'WordCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Mark a generated chapter as published and make it available through the xrpc-adapter.
+   * Promotes a generated chapter from draft status to published, making it available in the ContentBundle.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chapterNumber: ActionParam.PrimitiveType<'integer'>;
 
-    readonly contentBundleRef: ActionParam.PrimitiveType<'string'>;
+    readonly contentDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +127,29 @@ export namespace publishChapter {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly generationStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wordCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a generated chapter as published and make it available through the xrpc-adapter.
+     * Promotes a generated chapter from draft status to published, making it available in the ContentBundle.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishChapter.Params,
@@ -132,29 +164,33 @@ export namespace publishChapter {
 }
 
 /**
- * Mark a generated chapter as published and make it available through the xrpc-adapter.
+ * Promotes a generated chapter from draft status to published, making it available in the ContentBundle.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} chapterNumber
- * @param {ActionParam.PrimitiveType<"string">} contentBundleRef
+ * @param {ActionParam.PrimitiveType<"string">} [contentDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [generationStatus]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} wordCount
  */
 export interface publishChapter extends ActionDefinition<publishChapter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishChapter';
-    description: 'Mark a generated chapter as published and make it available through the xrpc-adapter.';
+    description: 'Promotes a generated chapter from draft status to published, making it available in the ContentBundle.';
     displayName: 'Publish Chapter';
     modifiedEntities: {
       Chapter: {
